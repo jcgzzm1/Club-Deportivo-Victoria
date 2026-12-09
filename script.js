@@ -139,7 +139,7 @@ function initLightbox() {
   });
 }
 
-// Seguimiento de Clics de Conversión (WhatsApp, Llamadas, Cotizadores de Eventos y Membresías)
+// Seguimiento de Clics de Conversión (WhatsApp, Llamadas, Cotizadores de Eventos y Day Pass)
 function initConversionTracking() {
   // Clics a WhatsApp
   const whatsappButtons = document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp"], .btn-whatsapp, .whatsapp-float');
@@ -162,13 +162,13 @@ function initConversionTracking() {
     });
   });
 
-  // Clics a Membresías
-  const membershipBtns = document.querySelectorAll('.membership-card .btn');
-  membershipBtns.forEach(btn => {
+  // Clics de reservación de Day Pass
+  const dayPassBtns = document.querySelectorAll('.day-pass-cta');
+  dayPassBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const planName = btn.closest('.membership-card')?.querySelector('h3')?.innerText || 'Plan General';
-      trackMetaCustomEvent('SelectMembershipPlan', {
-        plan: planName
+      trackMetaCustomEvent('ReserveDayPass', {
+        product: 'Day Pass CDV',
+        location: btn.dataset.location || 'Day Pass'
       });
     });
   });
@@ -217,7 +217,7 @@ function initContactForm() {
     });
 
     // 2. Construir mensaje prellenado para WhatsApp (Club Deportivo Victoria)
-    const clubPhone = '528341234567'; // Reemplazar con el número de WhatsApp oficial del club (ej. 52 + 10 dígitos)
+    const clubPhone = '528344290716';
     const textMessage = `*Nueva Solicitud de Información - Club Deportivo Victoria*%0A%0A` +
       `👤 *Nombre:* ${encodeURIComponent(name)}%0A` +
       `📱 *Teléfono:* ${encodeURIComponent(phone)}%0A` +
